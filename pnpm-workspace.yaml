@@ -1,0 +1,26 @@
+# pnpm 10+ の設定ファイル。
+# `package.json` の `pnpm` フィールドは非推奨化されたため、ここに集約する。
+# このリポジトリは monorepo ではないので `packages:` は定義しない。
+
+# === Supply chain: lifecycle script の許可リスト ===
+# `postinstall` 等のビルドスクリプトを実行してよい依存を明示する。
+# 空配列の場合、どのパッケージのスクリプトも実行されない。
+# 必要が出たらここにパッケージ名を追加し、`pnpm rebuild` する。
+onlyBuiltDependencies: []
+
+# === 任意で増やせる設定 ===
+# 既知の脆弱バージョンを禁止 (例: overrides 経由で安全バージョンに強制)
+# overrides:
+#   "lodash@<4.17.21": "^4.17.21"
+#
+# 廃止 peer 警告のルール上書き
+# peerDependencyRules:
+#   ignoreMissing: []
+#   allowedVersions: {}
+#
+# build を絶対許可しないリスト
+# neverBuiltDependencies: []
+#
+# 脆弱性 audit の挙動
+# auditConfig:
+#   ignoreCves: []

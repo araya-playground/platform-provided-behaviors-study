@@ -1,0 +1,22 @@
+{
+  "name": "platform-provided-behaviors-slides",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Microsoft Edge Explainer 'Platform-Provided Behaviors for Custom Elements' の5分解説スライド",
+  "packageManager": "pnpm@11.1.2+sha512.415a1cc25974731e75455c1468371be74c5aa5fb7621b50d4056d222451609f11412f23fd602e6169f1e060466641f798597e1be961a10688836a67b16569499",
+  "engines": {
+    "node": ">=20.10.0",
+    "pnpm": ">=10.16.0"
+  },
+  "scripts": {
+    "dev": "marp --server slide --html",
+    "build:html": "marp slide/slides.md --html -o dist/slides.html",
+    "build:pdf": "marp slide/slides.md --pdf --html --allow-local-files -o dist/slides.pdf",
+    "build:pptx": "marp slide/slides.md --pptx --html --allow-local-files -o dist/slides.pptx",
+    "audit": "pnpm audit --audit-level=moderate"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "4.4.0"
+  }
+}
